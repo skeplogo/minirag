@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 运行产物
+_out/
+*.log
+
+# 编辑器
+#
+# .vscode 里只提交"团队共用"的配置（怎么运行、怎么调试），
+# 个人偏好和本地路径不提交。这样别人 clone 下来按 F5 就能跑。
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+.DS_Store
+
+# ===========================================================================
+#  ⚠️ 最重要的一条：本地配置里放着你的 API key
+# ===========================================================================
+#
+# config_local.py 是从 config.example.py 复制出来的，里面填了你的密钥。
+# 一旦被提交到 GitHub，任何人都能用你的额度，甚至产生费用。
+#
+# GitHub 上的公开仓库会被爬虫扫描 key，通常几分钟内就会被发现。
+# 所以这一条绝对不能漏。
+#
+# 注意：config.example.py 是要提交的（它是模板，不含真实 key）。
+config_local.py
+
+# 环境变量
+.env
+.env.local
+secrets.json
+*.key
+
+# 阶段 2 会用到：如果下载了本地模型，别提交
+models/
+*.bin
+*.safetensors

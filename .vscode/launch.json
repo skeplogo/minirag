@@ -1,0 +1,81 @@
+{
+  // ========================================================================
+  //  调试配置 —— 按 F5 选一个模式就能跑
+  // ========================================================================
+  //
+  //  用之前需要装 Python 扩展（Trae 的扩展市场里搜 "Python"，
+  //  发布者是 Microsoft）。装完左下角会显示解释器版本。
+  //
+  //  "type" 一般是 "debugpy"。如果你的 Trae 版本较旧报错说
+  //  不认识 debugpy，把它改成 "python" 即可。
+  // ========================================================================
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "① 跑评测（默认，不需要 API key）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.py",
+      "args": ["--eval"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "justMyCode": false
+    },
+    {
+      "name": "② 提问 · 抽取式（不需要 API key）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.py",
+      "args": ["--ask", "${input:question}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "justMyCode": false
+    },
+    {
+      "name": "③ 提问 · 大模型（需要 API key）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.py",
+      "args": ["--ask", "${input:question}", "--answerer", "llm", "--show-prompt"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "justMyCode": false
+    },
+    {
+      "name": "④ 对比两种检索器（需要 API key）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.py",
+      "args": ["--compare", "--size", "400"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "justMyCode": false
+    },
+    {
+      // 最常用：打开哪个文件就调试哪个。
+      // 配合断点用 —— 这是读代码最快的办法（见 README 末尾的说明）。
+      "name": "⑤ 调试当前打开的文件",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "justMyCode": false
+    }
+  ],
+
+  // 按 F5 选 ② 或 ③ 时，会弹一个输入框让你填问题
+  "inputs": [
+    {
+      "id": "question",
+      "type": "promptString",
+      "description": "输入你的问题",
+      "default": "什么是内存泄漏"
+    }
+  ]
+}

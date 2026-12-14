@@ -1,0 +1,70 @@
+{
+  // ========================================================================
+  //  任务 —— 按 Ctrl+Shift+B 就能跑
+  // ========================================================================
+  //
+  //  这里的命令故意写成两步：
+  //     chcp 65001     把控制台切成 UTF-8（否则中文乱码）
+  //     python ...     跑程序
+  //
+  //  为什么用 "cmd /c" 包一层，而不直接写 chcp？
+  //    因为 VS Code / Trae 的任务默认用系统默认 shell 执行，
+  //    在 Windows 上可能是 PowerShell。而 >nul、&& 这些是 cmd 的语法，
+  //    在 PowerShell 里行为不一样。明确用 cmd /c 就避免了这个问题。
+  //
+  //  另外这里不调用 run.cmd —— 因为 run.cmd 结尾有 pause（等你按键），
+  //  在编辑器里任务会一直挂着不结束，很烦。这里直接调 python。
+  // ========================================================================
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "跑评测（默认）",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "chcp 65001 >nul && python src\\main.py --eval"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "跑评测 · 段落切分策略",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "chcp 65001 >nul && python src\\main.py --eval --strategy paragraph"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "模块自测（三个模块一起）",
+      "type": "shell",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "chcp 65001 >nul && echo ==== chunking ==== && python src\\chunking.py && echo. && echo ==== retrieval ==== && python src\\retrieval.py && echo. && echo ==== answering ==== && python src\\answering.py"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "对比两种检索器（需要 API key）",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "chcp 65001 >nul && python src\\main.py --compare --size 400"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "启动本地模拟服务器（不花钱，Ctrl+C 停止）",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "chcp 65001 >nul && python tools\\mock_llm_server.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# minirag 的依赖
+#
+# 说明：
+#   核心算法（分词 / TF-IDF / 余弦 / 文本 diff）是零依赖手写的，
+#   不需要装任何包。
+#
+#   只有 Web 服务（app.py）需要下面这两个包 —— 因为 HTTP 服务器
+#   不是这个项目要解决的问题，用现成的框架更合理。
+#
+# 安装：
+#   pip install -r requirements.txt
+#
+# 只跑命令行版（src/main.py）不需要安装任何东西。
+
+fastapi>=0.100
+uvicorn>=0.23
